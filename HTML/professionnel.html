@@ -1,50 +1,67 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr" data-title-fr="Parcours professionnel | Marko" data-title-en="Work experience | Marko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parcours Professionnel | Marko</title>
+    <title>Parcours professionnel | Marko</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../CSS/style.css">
-    <link rel="stylesheet" href="../CSS/parcours.css">
+    <script src="../JS/main.js"></script>
 </head>
 <body>
 
-    <div class="loading-container">
-        <div class="cyber-line"></div>
-        <p class="status-text">Accès aux données professionnelles...</p>
-
-        <div class="glass-card timeline-container">
-            <h2>Parcours Professionnel</h2>
-            
-            <div class="pro-intro">
-                <p>Cette année, je réalise un stage qui va m'aider à <strong>améliorer mes compétences</strong> et qui va me <strong>perfectionner en entreprise</strong>. À travers cette expérience, je vais apprendre le savoir-vivre en entreprise et je vais en apprendre plus sur le domaine de l'<strong>IT</strong>.</p>
-            </div>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-date">2026</div>
-                    <div class="timeline-content">
-                        <h3>Stagiaire (Cybersécurité et Réseaux) | Lima Luxury Group</h3>
-                        <p>Immersion professionnelle au sein du groupe Lima Luxury</p>
-                        
-                        <!-- Ajout de la lettre de recommandation -->
-                        <p class="reco-text">Lettre de recommandation rédigée par mon ancien tuteur de stage</p>
-                        <a href="../HTML/lettre-reco.html" class="btn-secondary">Lettre de recommandation</a>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-date">2025</div>
-                    <div class="timeline-content">
-                        <h3>Projets en École d'Ingénieurs</h3>
-                        <p>Apprentissage des méthodologies de travail en équipe et gestion de projet au CESI.</p>
-                    </div>
-                </div>
-            </div>
-
-            <a href="../index.html" class="btn-secondary">← Retour à l'accueil</a>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="brand"><span class="brand-dot"></span>Marko De Cespedes</a>
+            <nav class="nav">
+                <a href="../index.html#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+                <a href="../index.html#parcours"><span lang="fr">Parcours</span><span lang="en">Background</span></a>
+                <a href="../index.html#certifications">Certifications</a>
+                <a href="../index.html#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+            </nav>
+            <button class="lang-toggle" type="button" aria-label="Translate to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="lang-label">English</span></button>
         </div>
-    </div>
+    </header>
 
+    <main>
+        <div class="page-head">
+            <a href="../index.html" class="back">← <span lang="fr">Retour au portfolio</span><span lang="en">Back to portfolio</span></a>
+            <h1><span lang="fr">Mon parcours professionnel</span><span lang="en">My work experience</span></h1>
+            <p class="lede" lang="fr">Cette année, je fais un stage pour <strong>renforcer mes compétences</strong> et apprendre à travailler en entreprise, au cœur du domaine de l'<strong>IT</strong>.</p>
+<p class="lede" lang="en">This year I'm doing an internship to <strong>build my skills</strong> and learn how to work in a company, right in the <strong>IT</strong> field.</p>
+        </div>
+        <article class="article">
+            <section>
+                <ul class="timeline big">
+                    <li class="now">
+                        <span class="date">2026</span>
+                        <h4><span lang="fr">Stagiaire cybersécurité et réseaux — Lima Luxury Group</span><span lang="en">Cybersecurity and networking intern — Lima Luxury Group</span></h4>
+                        <p lang="fr">Immersion professionnelle au sein du groupe Lima Luxury. Mon tuteur de stage a rédigé une lettre de recommandation.</p>
+<p lang="en">Hands-on experience within the Lima Luxury group. My internship supervisor wrote a recommendation letter.</p>
+                        <a href="lettre-reco.html" class="btn"><span lang="fr">Lire la lettre de recommandation</span><span lang="en">Read the recommendation letter</span></a>
+                    </li>
+                    <li>
+                        <span class="date">2025</span>
+                        <h4><span lang="fr">Projets en école d'ingénieurs</span><span lang="en">Engineering school projects</span></h4>
+                        <p lang="fr">Apprentissage des méthodes de travail en équipe et de la gestion de projet au CESI.</p>
+<p lang="en">Learning teamwork methods and project management at CESI.</p>
+                    </li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <span>© 2026 Marko De Cespedes — <span lang="fr">Étudiant ingénieur IT, CESI</span><span lang="en">IT engineering student, CESI</span></span>
+            <div class="footer-links">
+                <a href="https://github.com/ushmarko-ui" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/marko-de-cespedes-139695360/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://tryhackme.com/p/ushmarko" target="_blank" rel="noopener">TryHackMe</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

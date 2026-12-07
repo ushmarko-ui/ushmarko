@@ -1,149 +1,123 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr" data-title-fr="Projet Funkytown — réseau | Marko" data-title-en="Funkytown project — networking | Marko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Architecture Réseau Multi-sites | Marko</title>
-    
-    <link rel="stylesheet" href="../CSS/projet-reseau.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <title>Projet Funkytown — réseau | Marko</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../JS/main.js"></script>
 </head>
 <body>
 
-    <canvas id="matrixCanvas"></canvas>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="brand"><span class="brand-dot"></span>Marko De Cespedes</a>
+            <nav class="nav">
+                <a href="../index.html#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+                <a href="../index.html#parcours"><span lang="fr">Parcours</span><span lang="en">Background</span></a>
+                <a href="../index.html#certifications">Certifications</a>
+                <a href="../index.html#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+            </nav>
+            <button class="lang-toggle" type="button" aria-label="Translate to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="lang-label">English</span></button>
+        </div>
+    </header>
 
-    <div class="page-wrapper">
-        <a href="../index.html" class="btn-back">← Retour au portfolio</a>
+    <main>
+        <div class="page-head">
+            <a href="../index.html" class="back">← <span lang="fr">Retour au portfolio</span><span lang="en">Back to portfolio</span></a>
+            <h1><span lang="fr">Projet Funkytown</span><span lang="en">Funkytown project</span></h1>
+            <p class="lede" lang="fr">Simulation d'une infrastructure multi-sites sous Cisco Packet Tracer.</p>
+<p class="lede" lang="en">Simulating a multi-site infrastructure in Cisco Packet Tracer.</p>
+        </div>
+        <div class="cover"><img src="../IMAGE/site_funkytown.png" alt="Topologie du projet Funkytown"></div>
+        <article class="article">
 
-        <header class="glass-card header-section">
-            <h1>Projet FUNKYTOWN</h1>
-            <p class="subtitle">Simulation d'Infrastructure Multi-sites sous Cisco Packet Tracer</p>        
-            
-            <div class="intro-dev">
-                <p><strong>Note technique :</strong> Ce projet a été entièrement réalisé sur <strong>Cisco Packet Tracer</strong>. Nous avons configuré l'intégralité des équipements actifs (Routeurs, Switchs) et les services réseau pour interconnecter quatre sites distants en IPv6.</p>
-                <ul class="intro-list">
-                    <li><strong>Équipements :</strong> Configuration individuelle de chaque <strong>Routeur</strong> (routage IPv6) et de chaque <strong>Switch</strong> (VLANs).</li>
-                    <li><strong>Adressage Dynamique :</strong> Programmation des pools <strong>DHCP IPv6</strong> pour l'auto-configuration des PC.</li>
-                    <li><strong>Connectivité Sans-fil :</strong> Déploiement et sécurisation du <strong>Wi-Fi</strong> via des bornes d'accès (Access Points).</li>
+            <section>
+                <div class="note">
+                    <p lang="fr"><strong>Note technique :</strong> projet entièrement réalisé sous <strong>Cisco Packet Tracer</strong>. Nous avons configuré tous les équipements actifs (routeurs, switchs) et les services réseau pour interconnecter quatre sites distants en IPv6.</p>
+<p lang="en"><strong>Technical note:</strong> built entirely in <strong>Cisco Packet Tracer</strong>. We configured every active device (routers, switches) and the network services to interconnect four remote sites over IPv6.</p>
+                </div>
+                <ul class="facts">
+                    <li><strong><span lang="fr">Équipements</span><span lang="en">Devices</span></strong><span lang="fr">Configuration de chaque routeur (routage IPv6) et de chaque switch (VLAN).</span><span lang="en">Each router configured (IPv6 routing) and each switch (VLANs).</span></li>
+                    <li><strong><span lang="fr">Adressage dynamique</span><span lang="en">Dynamic addressing</span></strong><span lang="fr">Pools DHCPv6 pour l'auto-configuration des PC.</span><span lang="en">DHCPv6 pools so PCs configure themselves.</span></li>
+                    <li><strong>Wi-Fi</strong><span lang="fr">Déploiement et sécurisation via des points d'accès.</span><span lang="en">Deployed and secured through access points.</span></li>
                 </ul>
-            </div>
-            <img src="../IMAGE/site_funkytown.png" alt="Funkytown" class="img-full img-border">
-        </header>
-
-        <section class="glass-card">
-            <h2>I. Analyse du Besoin et Planification</h2>
-            <div class="margin-top">
-                <h3>Diagramme GANTT</h3>
-                <p>Ordonnancement des tâches sur 4 semaines pour garantir la livraison du projet.</p>
-                <img src="../IMAGE/Gantt.png" alt="Diagramme GANTT" class="img-full img-border">
-            </div>
-        </section>
-
-        <section class="glass-card">
-            <h2>II. Plan d'Adressage IPv6 & Services</h2>
-            <p>Conception d'un plan d'adressage hiérarchique pour une segmentation nette sans NAT.</p>
-            <img src="../IMAGE/plan_Dadressage.png" alt="Plan d'adressage Excel" class="img-full img-border">
-            
-            <div class="explanation-box">
-                <h3>Configurations Techniques :</h3>
+            </section>
+            <section>
+                <h2><span class="num">I.</span><span lang="fr">Analyse du besoin et planification</span><span lang="en">Requirements and planning</span></h2>
+                <h3><span lang="fr">Diagramme de Gantt</span><span lang="en">Gantt chart</span></h3>
+                <p lang="fr">Ordonnancement des tâches sur 4 semaines pour garantir la livraison du projet.</p>
+<p lang="en">Tasks scheduled over 4 weeks to deliver the project on time.</p>
+                <figure class="figure wide">
+                <img src="../IMAGE/Gantt.png" alt="Diagramme de Gantt" loading="lazy">
+            </figure>
+            </section>
+            <section>
+                <h2><span class="num">II.</span><span lang="fr">Plan d'adressage IPv6 et services</span><span lang="en">IPv6 addressing plan and services</span></h2>
+                <p lang="fr">Un plan d'adressage hiérarchique pour une segmentation nette, sans NAT.</p>
+<p lang="en">A hierarchical addressing plan for clean segmentation, without NAT.</p>
+                <figure class="figure wide">
+                <img src="../IMAGE/plan_Dadressage.png" alt="Plan d'adressage" loading="lazy">
+            </figure>
                 <ul>
-                    <li><strong>IPv6 Unicast :</strong> Activation du routage global sur les équipements Cisco.</li>
-                    <li><strong>DHCP IPv6 :</strong> Attribution automatique pour éviter les conflits d'IP.</li>
+                    <li><strong>IPv6 unicast</strong><span lang="fr">&nbsp;: </span><span lang="en">: </span><span lang="fr">activation du routage global sur les équipements Cisco.</span><span lang="en">global routing enabled on the Cisco devices.</span></li>
+                    <li><strong>DHCPv6</strong><span lang="fr">&nbsp;: </span><span lang="en">: </span><span lang="fr">attribution automatique des adresses pour éviter les conflits.</span><span lang="en">automatic address assignment to avoid conflicts.</span></li>
                 </ul>
+            </section>
+            <section>
+                <h2><span class="num">III.</span><span lang="fr">Architecture détaillée par site</span><span lang="en">Site-by-site architecture</span></h2>
+                <h3><span lang="fr">Site ENGIE — hotline et conception</span><span lang="en">ENGIE site — hotline and design</span></h3>
+                <p lang="fr">Le pôle le plus dense, avec une gestion avancée de la connectivité filaire et mobile grâce à une cascade de commutateurs Cisco. Des bornes Wi-Fi desservent les ordinateurs portables et les smartphones.</p>
+<p lang="en">The busiest site, with advanced wired and mobile connectivity through a cascade of Cisco switches. Wi-Fi access points serve laptops and smartphones.</p>
+                <figure class="figure">
+                <img src="../IMAGE/Engie.png" alt="Site Engie" loading="lazy">
+            </figure>
+                <h3><span lang="fr">Site Bibliothèque — accès public</span><span lang="en">Library site — public access</span></h3>
+                <p lang="fr">Configuration de l'accès réseau des postes publics et administratifs, avec activation de <code>ipv6 unicast-routing</code>.</p>
+<p lang="en">Network access for public and staff workstations, with <code>ipv6 unicast-routing</code> enabled.</p>
+                <figure class="figure">
+                <img src="../IMAGE/Bibli.png" alt="Site Bibliothèque" loading="lazy">
+            </figure>
+                <figure class="figure">
+                <img src="../IMAGE/routeur_et_switch_bibli.png" alt="Routeur et switch de la bibliothèque" loading="lazy">
+            </figure>
+                <h3><span lang="fr">Site Datacenter / Digiplex — stockage</span><span lang="en">Datacenter / Digiplex site — storage</span></h3>
+                <p lang="fr">Le cœur du réseau, qui héberge les services critiques (AD, Exchange) dans une architecture multi-étages en étoile étendue.</p>
+<p lang="en">The heart of the network, hosting critical services (AD, Exchange) in a multi-floor extended star layout.</p>
+                <figure class="figure">
+                <img src="../IMAGE/digiplex.png" alt="Site Digiplex" loading="lazy">
+            </figure>
+                <figure class="figure">
+                <img src="../IMAGE/datacenter.png" alt="Datacenter" loading="lazy">
+            </figure>
+                <h3><span lang="fr">Site eXia — services centraux</span><span lang="en">eXia site — central services</span></h3>
+                <p lang="fr">Le point de ressources commun (DNS, FTP, HTTP) auquel les autres sites accèdent via le cœur de réseau (FAI).</p>
+<p lang="en">The shared resource hub (DNS, FTP, HTTP) the other sites reach through the core network (ISP).</p>
+                <figure class="figure">
+                <img src="../IMAGE/eXia.png" alt="Site eXia" loading="lazy">
+            </figure>
+            </section>
+            <section>
+                <h2><span class="num">IV.</span><span lang="fr">Bilan</span><span lang="en">Outcome</span></h2>
+                <p lang="fr">Le projet <strong>Funkytown</strong> a validé l'interconnexion complète d'une infrastructure moderne en <strong>IPv6</strong>.</p>
+<p lang="en">The <strong>Funkytown</strong> project validated the full interconnection of a modern <strong>IPv6</strong> infrastructure.</p>
+                <span class="status"><span lang="fr">Projet validé — connectivité totale entre les quatre sites</span><span lang="en">Project validated — full connectivity between all four sites</span></span>
+            </section>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <span>© 2026 Marko De Cespedes — <span lang="fr">Étudiant ingénieur IT, CESI</span><span lang="en">IT engineering student, CESI</span></span>
+            <div class="footer-links">
+                <a href="https://github.com/ushmarko-ui" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/marko-de-cespedes-139695360/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://tryhackme.com/p/ushmarko" target="_blank" rel="noopener">TryHackMe</a>
             </div>
-        </section>
-
-        <section class="glass-card">
-            <h2>III. Architecture Détaillée par Site</h2>
-
-            <div class="site-block">
-                <h3>1. Site ENGIE (Hotline & Conception)</h3>
-                <p>Pôle le plus dense nécessitant une gestion avancée de la connectivité filaire et mobile via une cascade de commutateurs Cisco.</p>
-                <img src="../IMAGE/Engie.png" alt="Site Engie" class="img-full">
-                <div class="tech-tag"><strong>Wi-Fi :</strong> Bornes AP configurées pour les Laptops et Smartphones.</div>
-            </div>
-
-            <hr class="separator">
-
-            <div class="site-block">
-                <h3>2. Site BIBLIOTHÈQUE (Accès Public)</h3>
-                <p>Configuration pour assurer l'accès réseau des postes publics et administratifs. Activation du <code>ipv6 unicast-routing</code>.</p>
-                <img src="../IMAGE/Bibli.png" alt="Site Bibliothèque" class="img-full">
-                <img src="../IMAGE/routeur_et_switch_bibli.png" alt="Détails Réseau Bibliothèque" class="img-full">
-            </div>
-
-            <hr class="separator">
-
-            <div class="site-block">
-                <h3>3. Site DATACENTER / DIGIPLEX (Stockage)</h3>
-                <p>Cœur névralgique hébergeant les services critiques (AD, Exchange) avec une architecture multi-étages en étoile étendue.</p>
-                <img src="../IMAGE/digiplex.png" alt="Digiplex" class="img-full">
-                <img src="../IMAGE/datacenter.png" alt="Datacenter" class="img-full">
-            </div>
-
-            <hr class="separator">
-
-            <div class="site-block">
-                <h3>4. Site EXIA (Services Centraux)</h3>
-                <p>Point de ressources commun (DNS, FTP, HTTP) permettant aux autres sites d'accéder aux services via le cœur de réseau (FAI).</p>
-                <img src="../IMAGE/eXia.png" alt="Site eXia" class="img-full">
-            </div>
-        </section>
-
-        <section class="glass-card conclusion-section">
-            <h2>06. Bilan et Conclusion</h2>
-            <div class="conclusion-content">
-                <p>Le projet <strong>Funkytown</strong> a permis de valider l'interconnexion complète d'une infrastructure moderne sous <strong>IPv6</strong>.</p>
-            </div>
-            <div class="alert-box success">
-                <strong>Statut du Projet :</strong> Validé à 100% - Connectivité Totale.
-            </div>
-        </section>
-    </div>
-
-    </div> <script>
-    
-    function startMatrix() {
-        const canvas = document.getElementById('matrixCanvas');
-        if (!canvas) return; 
-
-        const ctx = canvas.getContext('2d');
-        canvas.height = window.innerHeight;
-        canvas.width = window.innerWidth;
-
-        const characters = '01';
-        const fontSize = 16;
-        const columns = Math.floor(canvas.width / fontSize);
-        const drops = [];
-
-        for (let x = 0; x < columns; x++) {
-            drops[x] = 1;
-        }
-
-        function draw() {
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#0F0';
-            ctx.font = fontSize + 'px arial';
-
-            for (let i = 0; i < drops.length; i++) {
-                const text = characters.charAt(Math.floor(Math.random() * characters.length));
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
-                drops[i]++;
-            }
-        }
-if (window.matrixInterval) clearInterval(window.matrixInterval);
-        window.matrixInterval = setInterval(draw, 33);
-    }
-document.addEventListener('DOMContentLoaded', startMatrix);
-    window.addEventListener('resize', startMatrix);
-    if (document.readyState === 'complete' || document.readyState === 'interactive') {
-        startMatrix();
-    }
-</script>
+        </div>
+    </footer>
 </body>
 </html>

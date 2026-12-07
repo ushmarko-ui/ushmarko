@@ -1,67 +1,51 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr" data-title-fr="Certification — Introduction to Cybersecurity" data-title-en="Certification — Introduction to Cybersecurity">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Certification — Introduction to Cybersecurity</title>
-    <link rel="stylesheet" href="../CSS/projet-systeme.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../JS/main.js"></script>
 </head>
 <body>
 
-    <canvas id="matrixCanvas"></canvas>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="brand"><span class="brand-dot"></span>Marko De Cespedes</a>
+            <nav class="nav">
+                <a href="../index.html#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+                <a href="../index.html#parcours"><span lang="fr">Parcours</span><span lang="en">Background</span></a>
+                <a href="../index.html#certifications">Certifications</a>
+                <a href="../index.html#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+            </nav>
+            <button class="lang-toggle" type="button" aria-label="Translate to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="lang-label">English</span></button>
+        </div>
+    </header>
 
-    <div class="page-wrapper">
-        <a href="../index.html" class="btn-back">← Retour au portfolio</a>
+    <main>
+        <div class="page-head">
+            <a href="../index.html" class="back">← <span lang="fr">Retour au portfolio</span><span lang="en">Back to portfolio</span></a>
+            <h1><span lang="fr">Introduction to Cybersecurity</span><span lang="en">Introduction to Cybersecurity</span></h1>
+            <p class="lede" lang="fr">Cisco Networking Academy — certificat vérifié</p>
+<p class="lede" lang="en">Cisco Networking Academy — verified credential</p>
+        </div>
+        <div class="doc">
+            <img src="../IMAGE/intro_cyber.png" alt="Certificat Introduction to Cybersecurity">
+        </div>
+    </main>
 
-        <header class="glass-card certif-viewer-card">
-            <h1>Introduction to Cybersecurity</h1>
-            <p class="subtitle">Cisco Networking Academy — Verified Credential</p>
-            
-            <img src="../IMAGE/CCNA.png" alt="CCNA Certification" class="certif-img" style="width: 100%; max-width: 1000px;">
-        </header>
-    </div>
-
-    <script>
-        const canvas = document.getElementById('matrixCanvas');
-        const ctx = canvas.getContext('2d');
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-
-        const letters = '01';
-        const fontSize = 14;
-        let columns = Math.floor(canvas.width / fontSize);
-        let drops = Array(columns).fill(1);
-
-        function drawMatrix() {
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = '#00ff41';
-            ctx.font = fontSize + 'px monospace';
-
-            for (let i = 0; i < drops.length; i++) {
-                const text = letters.charAt(Math.floor(Math.random() * letters.length));
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
-                drops[i]++;
-            }
-        }
-
-        setInterval(drawMatrix, 33);
-
-        window.addEventListener('resize', () => {
-            resizeCanvas();
-            columns = Math.floor(canvas.width / fontSize);
-            drops = Array(columns).fill(1);
-        });
-    </script>
+    <footer class="footer">
+        <div class="wrap">
+            <span>© 2026 Marko De Cespedes — <span lang="fr">Étudiant ingénieur IT, CESI</span><span lang="en">IT engineering student, CESI</span></span>
+            <div class="footer-links">
+                <a href="https://github.com/ushmarko-ui" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/marko-de-cespedes-139695360/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://tryhackme.com/p/ushmarko" target="_blank" rel="noopener">TryHackMe</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

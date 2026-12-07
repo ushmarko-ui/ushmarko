@@ -1,51 +1,63 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr" data-title-fr="AstroLink — Assistant IA | Marko" data-title-en="AstroLink — AI assistant | Marko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AstroLink — Assistant IA | Marko</title>
-    
-    <link rel="stylesheet" href="../CSS/projet-systeme.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../JS/main.js"></script>
 </head>
 <body>
 
-    <canvas id="matrixCanvas"></canvas>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="brand"><span class="brand-dot"></span>Marko De Cespedes</a>
+            <nav class="nav">
+                <a href="../index.html#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+                <a href="../index.html#parcours"><span lang="fr">Parcours</span><span lang="en">Background</span></a>
+                <a href="../index.html#certifications">Certifications</a>
+                <a href="../index.html#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+            </nav>
+            <button class="lang-toggle" type="button" aria-label="Translate to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="lang-label">English</span></button>
+        </div>
+    </header>
 
-    <div class="page-wrapper">
-        <a href="../index.html" class="btn-back">← Retour au portfolio</a>
+    <main>
+        <div class="page-head">
+            <a href="../index.html" class="back">← <span lang="fr">Retour au portfolio</span><span lang="en">Back to portfolio</span></a>
+            <h1><span lang="fr">AstroLink — Assistant IA</span><span lang="en">AstroLink — AI assistant</span></h1>
+            <p class="lede" lang="fr">Neural Interface v1.0 : une interface web interactive pour les modèles d'IA locaux, via Ollama.</p>
+<p class="lede" lang="en">Neural Interface v1.0: an interactive web interface for local AI models, through Ollama.</p>
+        </div>
+        <div class="cover"><img src="../IMAGE/astrolink.jpg" alt="Interface d'AstroLink"></div>
+        <article class="article">
 
-        <header class="glass-card">
-            <h1>AstroLink — Assistant IA</h1>
-            <p class="subtitle">Neural Interface v1.0 — Interface web interactive pour modèles d'IA locaux via Ollama</p>
-            
-            <div class="margin-top">
-                <p><strong>Note technique :</strong> Interface web sous SvelteKit et Tailwind CSS communiquant en local avec des modèles LLM et Vision via l'API Ollama[cite: 21].</p>
-            </div>
-
-            <img src="../IMAGE/astrolink.jpg" alt="AstroLink Interface" class="img-full">
-        </header>
-
-        <section class="glass-card">
-            <h2>I. Architecture & Fonctionnalités</h2>
-            <p>
-                AstroLink permet d'échanger en toute confidentialité avec des modèles d'IA exécutés en local[cite: 21].
-            </p>
-
-            <div class="components-grid">
-                <div class="comp-item"><strong>Design Spatial :</strong> Thème sombre & néons cyan[cite: 17, 21]</div>
-                <div class="comp-item"><strong>Gestion Tchats :</strong> Historique dynamique</div>
-                <div class="comp-item"><strong>Multimodal :</strong> Support des images (Llava)</div>
-                <div class="comp-item"><strong>Import/Export :</strong> Sauvegarde locale</div>
-            </div>
-        </section>
-
-        <section class="glass-card">
-            <h2>II. Extraits de Code Clés</h2>
-
-            <h3>1. Réception du flux IA (Streaming SSE)</h3>
-            <p>Lecture en direct de la réponse générée mot par mot par l'API Ollama :</p>
-            <pre class="code-block"><code>// Lecture du flux de réponse renvoyé par Ollama
+            <section>
+                <div class="note">
+                    <p lang="fr"><strong>Note technique :</strong> interface web en SvelteKit et Tailwind CSS qui communique en local avec des modèles LLM et Vision via l'API Ollama.</p>
+<p lang="en"><strong>Technical note:</strong> a SvelteKit and Tailwind CSS web interface that talks locally to LLM and Vision models through the Ollama API.</p>
+                </div>
+            </section>
+            <section>
+                <h2><span class="num">I.</span><span lang="fr">Architecture et fonctionnalités</span><span lang="en">Architecture and features</span></h2>
+                <p lang="fr">AstroLink permet d'échanger en toute confidentialité avec des modèles d'IA exécutés en local.</p>
+<p lang="en">AstroLink lets you chat privately with AI models running on your own machine.</p>
+                <ul class="facts">
+                    <li><strong><span lang="fr">Design spatial</span><span lang="en">Space design</span></strong><span lang="fr">Thème sombre et néons cyan</span><span lang="en">Dark theme with cyan neon</span></li>
+                    <li><strong><span lang="fr">Gestion des conversations</span><span lang="en">Chat management</span></strong><span lang="fr">Historique dynamique</span><span lang="en">Dynamic history</span></li>
+                    <li><strong><span lang="fr">Multimodal</span><span lang="en">Multimodal</span></strong><span lang="fr">Support des images (LLaVA)</span><span lang="en">Image support (LLaVA)</span></li>
+                    <li><strong><span lang="fr">Import / export</span><span lang="en">Import / export</span></strong><span lang="fr">Sauvegarde locale</span><span lang="en">Local backup</span></li>
+                </ul>
+            </section>
+            <section>
+                <h2><span class="num">II.</span><span lang="fr">Extraits de code clés</span><span lang="en">Key code excerpts</span></h2>
+                <h3><span lang="fr">1. Réception du flux IA (streaming)</span><span lang="en">1. Receiving the AI stream</span></h3>
+                <p lang="fr">Lecture en direct de la réponse générée mot par mot par l'API Ollama :</p>
+<p lang="en">Reading the response live, word by word, as the Ollama API generates it:</p>
+<pre class="code"><code>// Lecture du flux de réponse renvoyé par Ollama
 const reader = res.body
     .pipeThrough(new TextDecoderStream())
     .pipeThrough(splitStream("\n"))
@@ -54,91 +66,51 @@ const reader = res.body
 while (true) {
     const { value, done } = await reader.read();
     if (done) break;
-    
+
     let data = JSON.parse(value);
     responseMessage.content += data.message.content; // Mise à jour en temps réel
 }</code></pre>
-
-            <h3 class="margin-top">2. Stockage 100% local (IndexedDB)</h3>
-            <p>Sauvegarde des historiques de discussion directement dans le navigateur du client :</p>
-            <pre class="code-block"><code>// Création du store IndexedDB pour enregistrer les conversations
+                <h3><span lang="fr">2. Stockage 100 % local (IndexedDB)</span><span lang="en">2. Fully local storage (IndexedDB)</span></h3>
+                <p lang="fr">Les historiques de discussion sont enregistrés directement dans le navigateur :</p>
+<p lang="en">Chat histories are saved directly in the browser:</p>
+<pre class="code"><code>// Création du store IndexedDB pour enregistrer les conversations
 const DB = await openDB("Chats", 1, {
     upgrade(db) {
         const store = db.createObjectStore("chats", { keyPath: "id", autoIncrement: true });
         store.createIndex("timestamp", "timestamp");
     }
 });</code></pre>
-
-            <h3 class="margin-top">3. Titre automatique par le LLM</h3>
-            <p>Génération d'un titre court résumant le premier message de l'utilisateur :</p>
-            <pre class="code-block"><code>// Prompt envoyé au modèle pour résumer l'échange en 3 à 5 mots
+                <h3><span lang="fr">3. Titre automatique généré par le LLM</span><span lang="en">3. Automatic title from the LLM</span></h3>
+                <p lang="fr">Le modèle génère un titre court qui résume le premier message :</p>
+<p lang="en">The model writes a short title summing up the first message:</p>
+<pre class="code"><code>// Prompt envoyé au modèle pour résumer l'échange en 3 à 5 mots
 body: JSON.stringify({
     model: selectedModels[0],
     prompt: `Generate a brief 3-5 word title for this question: ${userPrompt}`,
     stream: false
 })</code></pre>
-        </section>
+            </section>
+            <section>
+                <h2><span class="num">III.</span><span lang="fr">Démo</span><span lang="en">Demo</span></h2>
+                <p lang="fr">L'application communique directement avec une instance <strong>Ollama locale</strong>, sur votre propre machine. La démo en ligne permet d'explorer l'interface, mais elle ne génère pas de réponses sans serveur Ollama local actif. J'ai prévu d'héberger le modèle en ligne pour rendre la démo entièrement fonctionnelle.</p>
+<p lang="en">The app talks directly to a <strong>local Ollama</strong> instance on your own machine. The online demo lets you explore the interface, but it can't generate answers without a running local Ollama server. I plan to host the model online so the demo works end to end.</p>
+                <a href="https://ushmarko-ui.github.io/Projet_IA/" target="_blank" rel="noopener" class="demo-card">
+                    <img src="../IMAGE/Capture d'├®cran 2026-09-27 150739.png" alt="Aperçu de la démo AstroLink">
+                    <span><span lang="fr">Ouvrir la démo en ligne</span><span lang="en">Open the online demo</span></span>
+                </a>
+            </section>
+        </article>
+    </main>
 
-       <section class="glass-card" style="text-align: center;">
-            <h2>III. Démo</h2>
-            <p>Accéder à l'interface en ligne :</p>
-            
-            <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 10px; max-width: 600px; margin-left: auto; margin-right: auto;">
-                <strong>Note :</strong> L'application est conçue pour communiquer directement avec une instance <strong>Ollama locale</strong> (exécutée sur votre propre machine). La démo en ligne permet d'explorer l'interface visuelle, mais ne pourra pas générer de réponses sans un serveur Ollama local actif.
-                <em>Il est prévu d'héberger prochainement le modèle en ligne afin de rendre les conversations directement fonctionnelles sur la démo.</em>
-            </p>
-
-            <a href="https://ushmarko-ui.github.io/Projet_IA/" target="_blank" class="logo-btn-card">
-    <img src="../IMAGE/Capture d'écran 2026-09-27 150739.png" alt="Lancer la démo AstroLink">
-    <span>Lancer la démo en ligne →</span>
-</a>
-        </section>
-    </div>
-
-    <script>
-        function startMatrix() {
-            const canvas = document.getElementById('matrixCanvas');
-            if (!canvas) return; 
-
-            const ctx = canvas.getContext('2d');
-            canvas.height = window.innerHeight;
-            canvas.width = window.innerWidth;
-
-            const characters = '01';
-            const fontSize = 16;
-            const columns = Math.floor(canvas.width / fontSize);
-            const drops = [];
-
-            for (let x = 0; x < columns; x++) {
-                drops[x] = 1;
-            }
-
-            function draw() {
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                ctx.fillStyle = '#0F0';
-                ctx.font = fontSize + 'px arial';
-
-                for (let i = 0; i < drops.length; i++) {
-                    const text = characters.charAt(Math.floor(Math.random() * characters.length));
-                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                        drops[i] = 0;
-                    }
-                    drops[i]++;
-                }
-            }
-
-            if (window.matrixInterval) clearInterval(window.matrixInterval);
-            window.matrixInterval = setInterval(draw, 33);
-        }
-
-        document.addEventListener('DOMContentLoaded', startMatrix);
-        window.addEventListener('resize', startMatrix);
-        if (document.readyState === 'complete' || document.readyState === 'interactive') {
-            startMatrix();
-        }
-    </script>
+    <footer class="footer">
+        <div class="wrap">
+            <span>© 2026 Marko De Cespedes — <span lang="fr">Étudiant ingénieur IT, CESI</span><span lang="en">IT engineering student, CESI</span></span>
+            <div class="footer-links">
+                <a href="https://github.com/ushmarko-ui" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/marko-de-cespedes-139695360/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://tryhackme.com/p/ushmarko" target="_blank" rel="noopener">TryHackMe</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

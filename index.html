@@ -1,238 +1,232 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr" data-title-fr="Marko De Cespedes | Portfolio" data-title-en="Marko De Cespedes | Portfolio">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marko | Portfolio</title>
+    <title>Marko De Cespedes | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="CSS/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script src="JS/main.js"></script>
 </head>
 <body>
-    <canvas id="matrixCanvas"></canvas>
-    
-    <div class="page-wrapper">
-        
-        <div class="glass-card profile-card">
-            <div class="profile-layout">
-                <div class="photo-column">
-                    <img src="IMAGE/pdp.png" alt="Photo de Marko" class="profile-img">
-                </div>
-                <div class="text-column">
-                    <h1 class="welcome-text">Portfolio de Marko De Cespedes</h1>
-                    <p class="tagline">Étudiant en 3ème année à CESI Ecole d'ingénieurs: Ingénieur IT</p>
-                    <div class="links">
-                        <a href="https://github.com/ushmarko-ui" target="_blank" class="btn btn-primary">Mon GitHub</a>
-                        <a href="https://www.linkedin.com/in/marko-de-cespedes-139695360/" target="_blank" class="btn btn-primary">Mon Linkedin</a>
-                        <a href="https://tryhackme.com/p/ushmarko" target="_blank" class="btn btn-primary">Mon compte TryHackMe</a>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" class="brand"><span class="brand-dot"></span>Marko De Cespedes</a>
+            <nav class="nav">
+                <a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+                <a href="#parcours"><span lang="fr">Parcours</span><span lang="en">Background</span></a>
+                <a href="#certifications">Certifications</a>
+                <a href="#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+            </nav>
+            <button class="lang-toggle" type="button" aria-label="Translate to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="lang-label">English</span></button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <canvas id="network" aria-hidden="true"></canvas>
+            <div class="hero-inner">
+                <div>
+                    <h1><span>Marko</span><span>De Cespedes</span></h1>
+                    <p class="hero-role" lang="fr">Étudiant en 3ᵉ année à <strong>CESI École d'ingénieurs</strong>, je me spécialise en réseaux et en cybersécurité.</p>
+<p class="hero-role" lang="en">Third-year student at <strong>CESI School of Engineering</strong>, specialising in networking and cybersecurity.</p>
+                    <div class="hero-links">
+                        <a href="https://github.com/ushmarko-ui" target="_blank" rel="noopener" class="btn btn-primary">GitHub</a>
+                        <a href="https://www.linkedin.com/in/marko-de-cespedes-139695360/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+                        <a href="https://tryhackme.com/p/ushmarko" target="_blank" rel="noopener" class="btn">TryHackMe</a>
                     </div>
                 </div>
+                <img src="IMAGE/pdp.png" alt="Photo de Marko De Cespedes" class="hero-photo">
+            </div>
+        </section>
+
+        <section class="section wrap" id="projets">
+            <div class="section-head">
+                <h2><span lang="fr">Projets</span><span lang="en">Projects</span></h2>
+                <p lang="fr">Ce que j'ai construit en cours et sur mon temps libre.</p>
+<p lang="en">What I've built at school and in my spare time.</p>
+            </div>
+            <div class="projects">
+                <a href="HTML/astrolink.html" class="project featured">
+                    <div class="project-img"><img src="IMAGE/astrolink.jpg" alt="" loading="lazy"></div>
+                    <div class="project-body">
+                        <div class="kind"><span lang="fr">Projet personnel</span><span lang="en">Personal project</span></div>
+                        <h3><span lang="fr">AstroLink — Assistant IA</span><span lang="en">AstroLink — AI assistant</span></h3>
+                        <p lang="fr">Une interface web pour discuter en toute confidentialité avec des modèles d'IA qui tournent en local via Ollama, images comprises.</p>
+<p lang="en">A web interface for chatting privately with AI models running locally through Ollama, images included.</p>
+                        <div class="tags"><span class="tag">SvelteKit</span><span class="tag">Tailwind CSS</span><span class="tag">Ollama</span><span class="tag">IndexedDB</span></div>
+                    </div>
+                </a>
+                <a href="HTML/projet-reseau.html" class="project">
+                    <div class="project-img"><img src="IMAGE/site_funkytown.png" alt="" loading="lazy"></div>
+                    <div class="project-body">
+                        <div class="kind"><span lang="fr">Projet académique</span><span lang="en">School project</span></div>
+                        <h3><span lang="fr">Funkytown — réseau multi-sites</span><span lang="en">Funkytown — multi-site network</span></h3>
+                        <p lang="fr">Quatre sites interconnectés en IPv6 sous Cisco Packet Tracer : routage, VLAN, DHCPv6 et Wi-Fi.</p>
+<p lang="en">Four sites interconnected over IPv6 in Cisco Packet Tracer: routing, VLANs, DHCPv6 and Wi-Fi.</p>
+                        <div class="tags"><span class="tag">Cisco</span><span class="tag">IPv6</span><span class="tag">VLAN</span><span class="tag">DHCPv6</span></div>
+                    </div>
+                </a>
+                <a href="HTML/projet-BDD.html" class="project">
+                    <div class="project-img"><img src="IMAGE/databases.jpg" alt="" loading="lazy"></div>
+                    <div class="project-body">
+                        <div class="kind"><span lang="fr">Projet académique</span><span lang="en">School project</span></div>
+                        <h3><span lang="fr">ClearData — base de données</span><span lang="en">ClearData — database</span></h3>
+                        <p lang="fr">Remplacer des fichiers Excel par une base SQL centralisée pour suivre la qualité de l'air, conforme au RGPD.</p>
+<p lang="en">Replacing Excel files with a central SQL database to monitor air quality, in line with GDPR.</p>
+                        <div class="tags"><span class="tag">SQL</span><span class="tag">MCD</span><span class="tag">Algèbre relationnelle</span></div>
+                    </div>
+                </a>
+                <a href="HTML/projet-systeme.html" class="project">
+                    <div class="project-img"><img src="IMAGE/Maquette_station_meteo_premiere_page.jpg" alt="" loading="lazy"></div>
+                    <div class="project-body">
+                        <div class="kind"><span lang="fr">Projet académique</span><span lang="en">School project</span></div>
+                        <h3><span lang="fr">Station météo embarquée</span><span lang="en">Embedded weather station</span></h3>
+                        <p lang="fr">Worldwide Weather Watcher : une station Arduino pour navires, avec GPS, carte SD et auto-diagnostic.</p>
+<p lang="en">Worldwide Weather Watcher: an Arduino station for ships, with GPS, SD logging and self-diagnosis.</p>
+                        <div class="tags"><span class="tag">Arduino</span><span class="tag">C/C++</span><span class="tag">I2C</span><span class="tag">GPS</span></div>
+                    </div>
+                </a>
+                <a href="HTML/projet-algo.html" class="project">
+                    <div class="project-img"><img src="IMAGE/Screen_game_of_life.png" alt="" loading="lazy"></div>
+                    <div class="project-body">
+                        <div class="kind"><span lang="fr">Projet académique</span><span lang="en">School project</span></div>
+                        <h3><span lang="fr">Le jeu de la vie en C++</span><span lang="en">Game of Life in C++</span></h3>
+                        <p lang="fr">L'automate cellulaire de Conway, en mode console et en rendu graphique temps réel avec SFML.</p>
+<p lang="en">Conway's cellular automaton, in console mode and with real-time graphics using SFML.</p>
+                        <div class="tags"><span class="tag">C++</span><span class="tag">SFML</span><span class="tag">UML</span></div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="section wrap" id="parcours">
+            <div class="section-head">
+                <h2><span lang="fr">Parcours</span><span lang="en">Background</span></h2>
+            </div>
+            <div class="two-col">
+                <div>
+                    <h3 class="col-title"><span lang="fr">Études</span><span lang="en">Education</span></h3>
+                    <ul class="timeline">
+                        <li class="now">
+                            <span class="date">2026</span>
+                            <h4><span lang="fr">Cycle ingénieur — CESI</span><span lang="en">Engineering degree — CESI</span></h4>
+                            <p lang="fr">Mineure informatique.</p>
+<p lang="en">Computer science minor.</p>
+                        </li>
+                        <li>
+                            <span class="date">2024 – 2026</span>
+                            <h4><span lang="fr">Cycle préparatoire intégré — CESI</span><span lang="en">Integrated preparatory cycle — CESI</span></h4>
+                            <p lang="fr">Deux ans, mineure informatique.</p>
+<p lang="en">Two years, computer science minor.</p>
+                        </li>
+                        <li>
+                            <span class="date">2023 – 2024</span>
+                            <h4><span lang="fr">Baccalauréat général</span><span lang="en">French Baccalauréat</span></h4>
+                            <p lang="fr">Spécialité mathématiques.</p>
+<p lang="en">Mathematics major.</p>
+                        </li>
+                    </ul>
+                    <a href="HTML/parcours.html" class="text-link"><span lang="fr">Voir mon parcours étudiant</span><span lang="en">See my education</span></a>
+                </div>
+                <div>
+                    <h3 class="col-title"><span lang="fr">Expérience</span><span lang="en">Experience</span></h3>
+                    <ul class="timeline">
+                        <li class="now">
+                            <span class="date">2026</span>
+                            <h4><span lang="fr">Stagiaire cybersécurité et réseaux</span><span lang="en">Cybersecurity and networking intern</span></h4>
+                            <p lang="fr">Lima Luxury Group.</p>
+<p lang="en">Lima Luxury Group.</p>
+                            <a href="HTML/lettre-reco.html" class="btn"><span lang="fr">Lire la lettre de recommandation</span><span lang="en">Read the recommendation letter</span></a>
+                        </li>
+                        <li>
+                            <span class="date">2025</span>
+                            <h4><span lang="fr">Projets en école d'ingénieurs</span><span lang="en">Engineering school projects</span></h4>
+                            <p lang="fr">Travail en équipe et gestion de projet au CESI.</p>
+<p lang="en">Teamwork and project management at CESI.</p>
+                        </li>
+                    </ul>
+                    <a href="HTML/professionnel.html" class="text-link"><span lang="fr">Voir mon parcours professionnel</span><span lang="en">See my work experience</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section wrap" id="certifications">
+            <div class="section-head">
+                <h2>Certifications</h2>
+                <p lang="fr">Délivrées par la Cisco Networking Academy.</p>
+<p lang="en">Issued by Cisco Networking Academy.</p>
+            </div>
+            <div class="certs">
+                <a href="HTML/CCNA.html" class="cert">
+                    <div class="cert-img"><img src="IMAGE/CCNA.png" alt="Certificat CCNA: Introduction to Networks" loading="lazy"></div>
+                    <h4>CCNA: Introduction to Networks</h4>
+                    <span>Cisco Networking Academy</span>
+                </a>
+                <a href="HTML/certif-cyber.html" class="cert">
+                    <div class="cert-img"><img src="IMAGE/intro_cyber.png" alt="Certificat Introduction to Cybersecurity" loading="lazy"></div>
+                    <h4>Introduction to Cybersecurity</h4>
+                    <span>Cisco Networking Academy</span>
+                </a>
+                <a href="HTML/certif-ia.html" class="cert">
+                    <div class="cert-img"><img src="IMAGE/ModernIA.png" alt="Certificat Introduction to Modern AI" loading="lazy"></div>
+                    <h4>Introduction to Modern AI</h4>
+                    <span>Cisco Networking Academy</span>
+                </a>
+                <a href="HTML/certif-networkbasics.html" class="cert">
+                    <div class="cert-img"><img src="IMAGE/Networking_basics.png" alt="Certificat Networking Basics" loading="lazy"></div>
+                    <h4>Networking Basics</h4>
+                    <span>Cisco Networking Academy</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="section wrap" id="competences">
+            <div class="section-head">
+                <h2><span lang="fr">Compétences</span><span lang="en">Skills</span></h2>
+                <p lang="fr">Les outils et langages que j'utilise en projet.</p>
+<p lang="en">The tools and languages I use in my projects.</p>
+            </div>
+            <div class="skills">
+                <div class="skill-group">
+                    <h3><span lang="fr">Réseaux & sécurité</span><span lang="en">Networking & security</span></h3>
+                    <ul class="skill-list">
+                        <li><img src="IMAGE/cisco.jpg" alt="" loading="lazy">Cisco Packet Tracer</li>
+                        <li><img src="https://img.icons8.com/color/48/kali-linux.png" alt="" loading="lazy">Kali Linux</li>
+                        <li><img src="IMAGE/wireshark.jpg" alt="" loading="lazy">Wireshark</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3><span lang="fr">Développement</span><span lang="en">Development</span></h3>
+                    <ul class="skill-list">
+                        <li><img src="https://img.icons8.com/color/48/c-plus-plus-logo.png" alt="" loading="lazy">C++ / SFML</li>
+                        <li><img src="https://img.icons8.com/color/48/arduino.png" alt="" loading="lazy">Arduino (C)</li>
+                        <li><img src="https://img.icons8.com/officel/40/php-logo.png" alt="" loading="lazy">PHP / Doctrine / Twig</li>
+                        <li><img src="https://img.icons8.com/color/48/html-5--v1.png" alt="" loading="lazy">HTML5 / CSS3</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3><span lang="fr">Données</span><span lang="en">Data</span></h3>
+                    <ul class="skill-list">
+                        <li><img src="https://img.icons8.com/color/48/mysql-logo.png" alt="" loading="lazy">MySQL</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <span>© 2026 Marko De Cespedes — <span lang="fr">Étudiant ingénieur IT, CESI</span><span lang="en">IT engineering student, CESI</span></span>
+            <div class="footer-links">
+                <a href="https://github.com/ushmarko-ui" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/marko-de-cespedes-139695360/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://tryhackme.com/p/ushmarko" target="_blank" rel="noopener">TryHackMe</a>
             </div>
         </div>
-
-        <div class="glass-card projects-container">
-            <h2>Mes Projets Académiques</h2>
-            <ul class="projects-list">
-    <li><a href="HTML/projet-systeme.html" class="project-trigger">Projet Systèmes Embarqués en C Arduino</a>
-    </li>
-    <li><a href="HTML/projet-algo.html" class="project-trigger">Simulation du jeu de la vie en C++</a>
-    </li>
-    <li><a href="HTML/projet-BDD.html" class="project-trigger">Projet base de données</a>
-    </li>
-    <li><a href="HTML/projet-reseau.html" class="project-trigger">Projet réseaux</a>
-    </li>
-</ul>
-    </div>
-    <div class="glass-card projects-container">
-    <h2>Mes Projets Personnels</h2>
-    <ul class="projects-list">
-        <li><a href="HTML/astrolink.html">AstroLink — Assistant IA</a></li>
-    
-    </ul>
-</div>
-
-        <div class="main-content-layout">
-            
-            <!-- COLONNE DE GAUCHE -->
-<div class="left-column">
-
-    <!-- 1. Parcours étudiant -->
-    <div class="glass-card about-card">
-        <h2>Mon parcours étudiant</h2>
-        <p>Spécialisation en développement logiciel et cybersécurité...</p>
-        <a href="HTML/parcours.html" class="btn-more">EN SAVOIR PLUS →</a>
-    </div>
-
-    <!-- 2. Parcours professionnel -->
-    <div class="glass-card about-card">
-        <h2>Mon parcours professionnel</h2>
-        <p>Stage à venir pour perfectionner mes compétences...</p>
-        <a href="HTML/professionnel.html" class="btn-more">EN SAVOIR PLUS →</a>
-    </div>
-
-    <!-- 3. Certifications Cisco (Troisième carte de la colonne gauche) -->
-    <div class="glass-card certifs-card">
-        <h2>Certifications Cisco</h2>
-        <div class="certifs-grid">
-            <a href="HTML/CCNA.html" class="btn-certif-neon">CCNA 1 →</a>
-            <a href="HTML/certif-cyber.html" class="btn-certif-neon">Cybersecurity →</a>
-            <a href="HTML/certif-ia.html" class="btn-certif-neon">Modern AI →</a>
-            <a href="HTML/certif-networkbasics.html" class="btn-certif-neon">Networking Basics →</a>
-        </div>
-    </div>
-
-</div>
-
-<!-- COLONNE DE DROITE -->
-<div class="right-column">
-    <div class="glass-card skills-card">
-        <h2>Compétences</h2>
-        <div class="skill-entry">
-            <div class="skill-label">
-                <img src="https://img.icons8.com/color/48/c-plus-plus-logo.png" alt="">
-                <span>C++ / SFML</span>
-            </div>
-            <div class="bar-bg" data-pct="45%">
-                <div class="bar-fill" style="width: 45%;"></div>
-            </div>
-        </div>
-
-        <div class="skill-entry">
-            <div class="skill-label">
-                <img src="/IMAGE/cisco.jpg" alt="">
-                <span>Cisco Packet Tracer</span>
-            </div>
-            <div class="bar-bg" data-pct="85%">
-                <div class="bar-fill" style="width: 85%;"></div>
-            </div>
-        </div>
-
-        <div class="skill-entry">
-            <div class="skill-label">
-                <img src="https://img.icons8.com/color/48/mysql-logo.png" alt="">
-                <span>MySQL</span>
-            </div>
-            <div class="bar-bg" data-pct="75%">
-                <div class="bar-fill" style="width: 75%;"></div>
-            </div>
-        </div>
-
-        <div class="skill-entry">
-            <div class="skill-label">
-                <img src="https://img.icons8.com/color/48/arduino.png" alt="">
-                <span>Arduino (C)</span>
-            </div>
-            <div class="bar-bg" data-pct="65%">
-                <div class="bar-fill" style="width: 65%;"></div>
-            </div>
-        </div>
-
-        <div class="skill-entry">
-            <div class="skill-label">
-                <img src="https://img.icons8.com/officel/40/php-logo.png" alt="">
-                <span>PHP / Doctrine / Twig</span>
-            </div>
-            <div class="bar-bg" data-pct="65%">
-                <div class="bar-fill" style="width: 65%;"></div>
-            </div>
-        </div>
-
-        <div class="skill-entry">
-            <div class="skill-label">
-                <img src="https://img.icons8.com/color/48/html-5--v1.png" alt="">
-                <img src="https://img.icons8.com/color/48/css3.png" alt="">
-                <span>HTML5 / CSS3</span>
-            </div>
-            <div class="bar-bg" data-pct="95%">
-                <div class="bar-fill" style="width: 95%;"></div>
-            </div>
-        </div>
-
-        <div class="skill-entry">
-            <div class="skill-label">
-                <img src="https://img.icons8.com/color/48/kali-linux.png" alt="">
-                <span>Kali Linux</span>
-            </div>
-            <div class="bar-bg" data-pct="85%">
-                <div class="bar-fill" style="width: 85%;"></div>
-            </div>
-        </div>
-
-        <div class="skill-entry">
-            <div class="skill-label">
-                <img src="/IMAGE/wireshark.jpg" alt="">
-                <span>Wireshark</span>
-            </div>
-            <div class="bar-bg" data-pct="60%">
-                <div class="bar-fill" style="width: 60%;"></div>
-            </div>
-        </div>
-    </div>
-</div>
-</div>
-
-                    
-           
-     <script>
-    // --- 1. ANIMATION MATRIX ---
-    function startMatrix() {
-        const canvas = document.getElementById('matrixCanvas');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        canvas.height = window.innerHeight;
-        canvas.width = window.innerWidth;
-        const characters = '01';
-        const fontSize = 16;
-        const columns = Math.floor(canvas.width / fontSize);
-        const drops = [];
-        for (let x = 0; x < columns; x++) drops[x] = 1;
-
-        function draw() {
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#0F0';
-            ctx.font = fontSize + 'px arial';
-            for (let i = 0; i < drops.length; i++) {
-                const text = characters.charAt(Math.floor(Math.random() * characters.length));
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-                drops[i]++;
-            }
-        }
-        if (window.matrixInterval) clearInterval(window.matrixInterval);
-        window.matrixInterval = setInterval(draw, 33);
-    }
-
-    
-    function setupTransitions() {
-        
-        document.querySelectorAll('.project-trigger').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault(); 
-                
-                const targetUrl = this.href;
-                const overlay = document.getElementById('overlay');
-                const wrapper = document.querySelector('.page-wrapper');
-
-                
-                if (overlay) overlay.classList.add('transition-active');
-                if (wrapper) wrapper.classList.add('page-exit');
-
-               
-                setTimeout(() => {
-                    window.location.href = targetUrl;
-                }, 600);
-            });
-        });
-    }
-
-    
-    document.addEventListener('DOMContentLoaded', () => {
-        startMatrix();
-        setupTransitions();
-    });
-
-    
-    window.addEventListener('resize', startMatrix);
-</script>
+    </footer>
 </body>
 </html>

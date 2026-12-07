@@ -1,90 +1,93 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr" data-title-fr="Jeu de la vie en C++ | Marko" data-title-en="Game of Life in C++ | Marko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulation Jeu de la Vie | Marko</title>
-    
-    <link rel="stylesheet" href="../CSS/projet-algo.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <title>Jeu de la vie en C++ | Marko</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../JS/main.js"></script>
 </head>
 <body>
 
-    <canvas id="matrixCanvas"></canvas>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="brand"><span class="brand-dot"></span>Marko De Cespedes</a>
+            <nav class="nav">
+                <a href="../index.html#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+                <a href="../index.html#parcours"><span lang="fr">Parcours</span><span lang="en">Background</span></a>
+                <a href="../index.html#certifications">Certifications</a>
+                <a href="../index.html#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+            </nav>
+            <button class="lang-toggle" type="button" aria-label="Translate to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="lang-label">English</span></button>
+        </div>
+    </header>
 
-    <div class="page-wrapper">
-        <a href="../index.html" class="btn-back">← Retour au portfolio</a>
+    <main>
+        <div class="page-head">
+            <a href="../index.html" class="back">← <span lang="fr">Retour au portfolio</span><span lang="en">Back to portfolio</span></a>
+            <h1><span lang="fr">Simulation du jeu de la vie</span><span lang="en">Game of Life simulation</span></h1>
+            <p class="lede" lang="fr">Un automate cellulaire développé en C++, en mode console et en rendu graphique SFML.</p>
+<p class="lede" lang="en">A cellular automaton written in C++, with a console mode and SFML graphics.</p>
+        </div>
+        <div class="cover"><img src="../IMAGE/Screen_game_of_life.png" alt="Capture du jeu de la vie"></div>
+        <article class="article">
 
-        <header class="glass-card header-section">
-            <h1>Simulation du Jeu de la Vie</h1>
-            <p class="subtitle">Automate cellulaire développé en C++ (SFML & Console)</p>
-            
-            <div class="intro-box">
-                <p><strong>Note technique :</strong> Le Jeu de la Vie est un automate cellulaire imaginé par John Conway : une simulation mathématique où des cellules évoluent selon des règles de survie et de reproduction. L'évolution de chaque cellule dépend de ses 8 voisines directes.</p>
-                <ul class="intro-list">
-                    <li><strong>Survie :</strong> Reste en vie si elle a 2 ou 3 voisines vivantes.</li>
-                    <li><strong>Mort :</strong> Meurt par solitude (<2) ou surpopulation (>3).</li>
-                    <li><strong>Naissance :</strong> Devient vivante si elle a exactement 3 voisines vivantes.</li>
+            <section>
+                <div class="note">
+                    <p lang="fr"><strong>Note technique :</strong> le jeu de la vie est un automate cellulaire imaginé par John Conway. Des cellules évoluent selon des règles de survie et de reproduction, et l'état de chaque cellule dépend de ses 8 voisines directes.</p>
+<p lang="en"><strong>Technical note:</strong> the Game of Life is a cellular automaton devised by John Conway. Cells evolve according to survival and reproduction rules, and each cell's state depends on its 8 direct neighbours.</p>
+                </div>
+                <ul class="facts">
+                    <li><strong><span lang="fr">Survie</span><span lang="en">Survival</span></strong><span lang="fr">Elle reste en vie avec 2 ou 3 voisines vivantes.</span><span lang="en">A cell stays alive with 2 or 3 live neighbours.</span></li>
+                    <li><strong><span lang="fr">Mort</span><span lang="en">Death</span></strong><span lang="fr">Elle meurt de solitude (moins de 2) ou de surpopulation (plus de 3).</span><span lang="en">It dies of loneliness (fewer than 2) or overcrowding (more than 3).</span></li>
+                    <li><strong><span lang="fr">Naissance</span><span lang="en">Birth</span></strong><span lang="fr">Elle naît avec exactement 3 voisines vivantes.</span><span lang="en">A cell is born with exactly 3 live neighbours.</span></li>
                 </ul>
-            </div>
-            <img src="../IMAGE/Screen_game_of_life.png" alt="Game of Life Cover" class="img-full">
-        </header>
-
-        <section class="glass-card">
-            <h2>I. Modélisation et Diagrammes UML</h2>
-            <div class="split-content">
-                <div class="text-side">
-                    <h3>Diagramme de Classes</h3>
-                    <p>L'architecture repose sur une séparation stricte des responsabilités :</p>
-                    <ul>
-                        <li><strong>Grid :</strong> Gère la matrice de <code>Cell</code>.</li>
-                        <li><strong>Game :</strong> Coordonne l'évolution et les générations.</li>
-                        <li><strong>Rule :</strong> Définit les conditions de survie/naissance.</li>
-                        <li><strong>SFMLRenderer :</strong> Gère l'affichage graphique.</li>
-                    </ul>
-                </div>
-                <div class="image-side">
-                    <img src="../IMAGE/diagramme_classes.png" alt="Diagramme de classes UML" class="img-responsive">
-                </div>
-            </div>
-        </section>
-
-        <section class="glass-card">
-            <h2>II. Logique de Fonctionnement</h2>
-            <div class="split-content reverse">
-                <div class="text-side">
-                    <h3>Mode Console vs Mode Graphique</h3>
-                    <p>Le projet propose deux workflows distincts :</p>
-                    <ul class="step-list">
-                        <li><strong>Console :</strong> Chargement fichier → Choix itérations → Affichage texte.</li>
-                        <li><strong>Graphique :</strong> Menu UI → Rendu SFML temps réel.</li>
-                    </ul>
-                </div>
-                <div class="image-side">
-                    <img src="../IMAGE/activité.png" alt="Diagramme d'activité" class="img-responsive">
-                </div>
-            </div>
-        </section>
-
-        <section class="glass-card">
-            <h2>III. Architecture du Projet</h2>
-            <div class="files-grid">
-                <div class="file-box">
-                    <h4>Fichiers En-tête (.hpp)</h4>
-                    <code>Grid.hpp, Game.hpp, Rule.hpp, Cell.hpp, SFMLRenderer.hpp</code>
-                </div>
-                <div class="file-box">
-                    <h4>Fichiers Sources (.cpp)</h4>
-                    <code>Grid.cpp, Game.cpp, Rule.cpp, SFMLRenderer.cpp, main.cpp</code>
-                </div>
-            </div>
-            <img src="../IMAGE/structure_de_fichiers.png" alt="Structure des fichiers" class="img-full margin-top">
-        </section>
-
-        <section class="glass-card">
-            <h2>IV. Algorithme des Règles (Rule.cpp)</h2>
-            <pre class="code-block">
-<code>bool Rule::willBeAlive(bool currentState, int aliveNeighbors) {
+            </section>
+            <section>
+                <h2><span class="num">I.</span><span lang="fr">Modélisation et diagrammes UML</span><span lang="en">Modelling and UML diagrams</span></h2>
+                <h3><span lang="fr">Diagramme de classes</span><span lang="en">Class diagram</span></h3>
+                <p lang="fr">L'architecture repose sur une séparation stricte des responsabilités :</p>
+<p lang="en">The architecture relies on a strict separation of responsibilities:</p>
+                <ul>
+                    <li><strong>Grid</strong><span lang="fr">&nbsp;: </span><span lang="en">: </span><span lang="fr">gère la matrice de <code>Cell</code>.</span><span lang="en">manages the <code>Cell</code> matrix.</span></li>
+                    <li><strong>Game</strong><span lang="fr">&nbsp;: </span><span lang="en">: </span><span lang="fr">coordonne l'évolution et les générations.</span><span lang="en">drives the evolution and generations.</span></li>
+                    <li><strong>Rule</strong><span lang="fr">&nbsp;: </span><span lang="en">: </span><span lang="fr">définit les conditions de survie et de naissance.</span><span lang="en">defines the survival and birth conditions.</span></li>
+                    <li><strong>SFMLRenderer</strong><span lang="fr">&nbsp;: </span><span lang="en">: </span><span lang="fr">gère l'affichage graphique.</span><span lang="en">handles the graphics.</span></li>
+                </ul>
+                <figure class="figure">
+                <img src="../IMAGE/diagramme_classes.png" alt="Diagramme de classes UML" loading="lazy">
+                <figcaption><span lang="fr">Diagramme de classes UML</span><span lang="en">UML class diagram</span></figcaption>
+            </figure>
+            </section>
+            <section>
+                <h2><span class="num">II.</span><span lang="fr">Logique de fonctionnement</span><span lang="en">How it works</span></h2>
+                <h3><span lang="fr">Mode console ou mode graphique</span><span lang="en">Console or graphics mode</span></h3>
+                <p lang="fr">Le projet propose deux parcours distincts :</p>
+<p lang="en">The project offers two separate workflows:</p>
+                <ul>
+                    <li><strong>Console</strong><span lang="fr">&nbsp;: </span><span lang="en">: </span><span lang="fr">chargement d'un fichier, choix du nombre d'itérations, affichage texte.</span><span lang="en">load a file, choose the number of iterations, text output.</span></li>
+                    <li><strong><span lang="fr">Graphique</span><span lang="en">Graphics</span></strong><span lang="fr">&nbsp;: </span><span lang="en">: </span><span lang="fr">menu, puis rendu SFML en temps réel.</span><span lang="en">menu, then real-time SFML rendering.</span></li>
+                </ul>
+               
+            </figure>
+            </section>
+            <section>
+                <h2><span class="num">III.</span><span lang="fr">Architecture du projet</span><span lang="en">Project structure</span></h2>
+                <ul class="facts">
+                    <li><strong><span lang="fr">En-têtes (.hpp)</span><span lang="en">Headers (.hpp)</span></strong><code>Grid.hpp, Game.hpp, Rule.hpp, Cell.hpp, SFMLRenderer.hpp</code></li>
+                    <li><strong><span lang="fr">Sources (.cpp)</span><span lang="en">Sources (.cpp)</span></strong><code>Grid.cpp, Game.cpp, Rule.cpp, SFMLRenderer.cpp, main.cpp</code></li>
+                </ul>
+                <figure class="figure">
+                <img src="../IMAGE/structure_de_fichiers.png" alt="Structure des fichiers" loading="lazy">
+                <figcaption><span lang="fr">Organisation des fichiers</span><span lang="en">File layout</span></figcaption>
+            </figure>
+            </section>
+            <section>
+                <h2><span class="num">IV.</span><span lang="fr">Algorithme des règles (Rule.cpp)</span><span lang="en">Rules algorithm (Rule.cpp)</span></h2>
+<pre class="code"><code>bool Rule::willBeAlive(bool currentState, int aliveNeighbors) {
     if (currentState) {
         // Survie si 2 ou 3 voisins
         return (aliveNeighbors == 2 || aliveNeighbors == 3);
@@ -93,52 +96,19 @@
         return (aliveNeighbors == 3);
     }
 }</code></pre>
-        </section>
-    </div>
+            </section>
+        </article>
+    </main>
 
-    </div> <script>
-    
-    function startMatrix() {
-        const canvas = document.getElementById('matrixCanvas');
-        if (!canvas) return; 
-
-        const ctx = canvas.getContext('2d');
-        canvas.height = window.innerHeight;
-        canvas.width = window.innerWidth;
-
-        const characters = '01';
-        const fontSize = 16;
-        const columns = Math.floor(canvas.width / fontSize);
-        const drops = [];
-
-        for (let x = 0; x < columns; x++) {
-            drops[x] = 1;
-        }
-
-        function draw() {
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#0F0';
-            ctx.font = fontSize + 'px arial';
-
-            for (let i = 0; i < drops.length; i++) {
-                const text = characters.charAt(Math.floor(Math.random() * characters.length));
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
-                drops[i]++;
-            }
-        }
-        if (window.matrixInterval) clearInterval(window.matrixInterval);
-        window.matrixInterval = setInterval(draw, 33);
-    }
-    document.addEventListener('DOMContentLoaded', startMatrix);
-    window.addEventListener('resize', startMatrix);
-    if (document.readyState === 'complete' || document.readyState === 'interactive') {
-        startMatrix();
-    }
-</script>
+    <footer class="footer">
+        <div class="wrap">
+            <span>© 2026 Marko De Cespedes — <span lang="fr">Étudiant ingénieur IT, CESI</span><span lang="en">IT engineering student, CESI</span></span>
+            <div class="footer-links">
+                <a href="https://github.com/ushmarko-ui" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/marko-de-cespedes-139695360/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://tryhackme.com/p/ushmarko" target="_blank" rel="noopener">TryHackMe</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
