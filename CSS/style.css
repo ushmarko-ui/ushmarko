@@ -216,7 +216,7 @@ html[data-lang="en"] body [lang="fr"] { display: none !important; }
   gap: 1.25rem;
 }
 .project {
-  grid-column: span 3;
+  grid-column: span 2;
   display: flex;
   flex-direction: column;
   background: var(--panel);

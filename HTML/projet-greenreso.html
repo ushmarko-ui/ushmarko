@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr" data-title-fr="Projet GreenReso | Marko" data-title-en="GreenReso project | Marko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet GreenReso | Marko</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../JS/main.js"></script>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="../index.html" class="brand"><span class="brand-dot"></span>Marko De Cespedes</a>
+            <nav class="nav">
+                <a href="../index.html#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+                <a href="../index.html#parcours"><span lang="fr">Parcours</span><span lang="en">Background</span></a>
+                <a href="../index.html#certifications">Certifications</a>
+                <a href="../index.html#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a>
+            </nav>
+            <button class="lang-toggle" type="button" aria-label="Translate to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span class="lang-label">English</span></button>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-head">
+            <a href="../index.html" class="back">← <span lang="fr">Retour au portfolio</span><span lang="en">Back to portfolio</span></a>
+            <h1><span lang="fr">Projet GreenReso</span><span lang="en">GreenReso project</span></h1>
+            <p class="lede" lang="fr">Concevoir et sécuriser le système d'information d'une entreprise répartie sur trois sites.</p>
+<p class="lede" lang="en">Designing and securing the information system of a company spread over three sites.</p>
+        </div>
+        <div class="cover"><img src="../IMAGE/greenreso_sites.png" alt="Interconnexion des trois sites de GreenReso en VPN IPsec"></div>
+        <article class="article">
+
+            <section>
+                <div class="note">
+                <p lang="fr"><strong>Note technique :</strong> projet réalisé en équipe de quatre au CESI, en novembre 2026, dont j'étais le <strong>chef de projet</strong>. Il comprend trois livrables : une nouvelle infrastructure, un guide de sensibilisation et une maquette sous VMware.</p>
+<p lang="en"><strong>Technical note:</strong> built by a team of four at CESI in November 2026, with me as <strong>project manager</strong>. It has three deliverables: a new infrastructure, an awareness guide and a VMware prototype.</p>
+                </div>
+                <ul class="facts">
+                    <li><strong><span lang="fr">Réseau</span><span lang="en">Network</span></strong><span lang="fr">9 VLAN et 3 sites reliés en VPN IPsec.</span><span lang="en">9 VLANs and 3 sites linked by IPsec VPN.</span></li>
+                    <li><strong><span lang="fr">Identités</span><span lang="en">Identities</span></strong><span lang="fr">Active Directory, GPO et droits par groupe.</span><span lang="en">Active Directory, GPOs and group-based permissions.</span></li>
+                    <li><strong><span lang="fr">Automatisation</span><span lang="en">Automation</span></strong><span lang="fr">Comptes et dossiers créés en PowerShell.</span><span lang="en">Accounts and folders created with PowerShell.</span></li>
+                </ul>
+            </section>
+            <section>
+                <h2><span class="num">I.</span><span lang="fr">L'existant et ses failles</span><span lang="en">The starting point and its weaknesses</span></h2>
+                <p lang="fr">GreenReso utilisait une box opérateur et un seul switch, sans séparation entre les services.</p>
+<p lang="en">GreenReso relied on an ISP router and a single switch, with no separation between departments.</p>
+                <figure class="figure">
+                <img src="../IMAGE/greenreso_avant.png" alt="Schéma de l'ancienne infrastructure de GreenReso" loading="lazy">
+            </figure>
+                <ul class="facts">
+                    <li><strong><span lang="fr">Réseau plat</span><span lang="en">Flat network</span></strong><span lang="fr">Aucun VLAN</span><span lang="en">No VLANs</span></li>
+                    <li><strong><span lang="fr">Comptes manuels</span><span lang="en">Manual accounts</span></strong><span lang="fr">Pas d'annuaire</span><span lang="en">No directory</span></li>
+                    <li><strong><span lang="fr">Clés USB</span><span lang="en">USB sticks</span></strong><span lang="fr">Risque de fuite de données</span><span lang="en">Risk of data leaks</span></li>
+                    <li><strong><span lang="fr">Windows 8</span><span lang="en">Windows 8</span></strong><span lang="fr">Système sans support</span><span lang="en">Unsupported system</span></li>
+                </ul>
+            </section>
+            <section>
+                <h2><span class="num">II.</span><span lang="fr">L'infrastructure cible</span><span lang="en">The target infrastructure</span></h2>
+                <h3><span lang="fr">Architecture générale</span><span lang="en">Overall architecture</span></h3>
+                <p lang="fr">Un pare-feu filtre les flux, puis un switch cœur assure le routage inter-VLAN. Le site principal de Nantes communique avec Lyon et Lille par des tunnels VPN IPsec.</p>
+<p lang="en">A firewall filters traffic, then a core switch handles inter-VLAN routing. The main site in Nantes reaches Lyon and Lille through IPsec VPN tunnels.</p>
+                <figure class="figure wide">
+                <img src="../IMAGE/greenreso_architecture.png" alt="Schéma de l'infrastructure cible" loading="lazy">
+            </figure>
+                <h3><span lang="fr">Segmentation en neuf VLAN</span><span lang="en">Segmentation into nine VLANs</span></h3>
+                <p lang="fr">Chaque service a son propre réseau. Les serveurs, le Wi-Fi invité et les sauvegardes sont isolés.</p>
+<p lang="en">Each department has its own network. Servers, guest Wi-Fi and backups are isolated.</p>
+                <figure class="figure wide">
+                <img src="../IMAGE/greenreso_vlan.png" alt="Plan d'adressage des neuf VLAN du site de Nantes" loading="lazy">
+            </figure>
+                <h3><span lang="fr">Active Directory et droits</span><span lang="en">Active Directory and permissions</span></h3>
+                <p lang="fr">Une unité d'organisation par service, et des droits attribués aux groupes, jamais aux individus. Deux contrôleurs de domaine sont prévus pour la disponibilité.</p>
+<p lang="en">One organisational unit per department, with permissions given to groups, never to individuals. Two domain controllers are planned for availability.</p>
+                <figure class="figure wide">
+                <img src="../IMAGE/greenreso_ad.png" alt="Organisation de l'Active Directory" loading="lazy">
+            </figure>
+                <p lang="fr">La matrice précise qui peut lire (R) ou modifier (RW) chaque partage :</p>
+<p lang="en">The matrix sets out who can read (R) or modify (RW) each share:</p>
+                <figure class="figure">
+                <img src="../IMAGE/greenreso_droits.png" alt="Matrice des droits d'accès aux partages" loading="lazy">
+            </figure>
+            </section>
+            <section>
+                <h2><span class="num">III.</span><span lang="fr">Sensibilisation à la cybersécurité</span><span lang="en">Cybersecurity awareness</span></h2>
+                <p lang="fr">Un guide d'une page pour les salariés non-informaticiens, avec six règles d'or et des scénarios concrets.</p>
+<p lang="en">A one-page guide for non-technical staff, with six golden rules and real-life scenarios.</p>
+                <ul class="facts">
+                    <li><strong><span lang="fr">Mots de passe</span><span lang="en">Passwords</span></strong><span lang="fr">12 caractères minimum et MFA</span><span lang="en">At least 12 characters, plus MFA</span></li>
+                    <li><strong><span lang="fr">Verrouillage</span><span lang="en">Locking</span></strong><span lang="fr">Windows + L à chaque absence</span><span lang="en">Windows + L whenever you step away</span></li>
+                    <li><strong><span lang="fr">Clés USB</span><span lang="en">USB sticks</span></strong><span lang="fr">Aucune clé personnelle</span><span lang="en">No personal sticks</span></li>
+                    <li><strong><span lang="fr">E-mails</span><span lang="en">Emails</span></strong><span lang="fr">Vérifier avant d'ouvrir</span><span lang="en">Check before opening</span></li>
+                    <li><strong><span lang="fr">Déplacements</span><span lang="en">Travel</span></strong><span lang="fr">VPN, pas de Wi-Fi public</span><span lang="en">VPN, no public Wi-Fi</span></li>
+                    <li><strong><span lang="fr">Sobriété numérique</span><span lang="en">Digital sobriety</span></strong><span lang="fr">Trier et limiter les impressions</span><span lang="en">Tidy up files and print less</span></li>
+                </ul>
+                <figure class="figure">
+                <img src="../IMAGE/greenreso_guide.png" alt="Guide de bonnes pratiques numériques de GreenReso" loading="lazy">
+            </figure>
+            </section>
+            <section>
+                <h2><span class="num">IV.</span><span lang="fr">La maquette technique</span><span lang="en">The technical prototype</span></h2>
+                <p lang="fr">Deux machines virtuelles sous VMware reproduisent le cœur du système : un serveur <strong>Windows Server 2022</strong> (AD, DNS, fichiers) et un poste <strong>Windows 10</strong>.</p>
+<p lang="en">Two VMware virtual machines reproduce the core of the system: a <strong>Windows Server 2022</strong> server (AD, DNS, files) and a <strong>Windows 10</strong> workstation.</p>
+                <h3><span lang="fr">Stratégies de groupe (GPO)</span><span lang="en">Group policies (GPOs)</span></h3>
+                <ul>
+                    <li><span lang="fr">Verrouillage de la session après 10 minutes d'inactivité.</span><span lang="en">Session locked after 10 minutes of inactivity.</span></li>
+                    <li><span lang="fr">Stockage amovible bloqué.</span><span lang="en">Removable storage blocked.</span></li>
+                    <li><span lang="fr">Accès au panneau de configuration interdit.</span><span lang="en">Control Panel access denied.</span></li>
+                </ul>
+                <figure class="figure wide">
+                <img src="../IMAGE/greenreso_gpo.png" alt="Console de gestion des stratégies de groupe" loading="lazy">
+            </figure>
+                <h3><span lang="fr">Automatisation PowerShell</span><span lang="en">PowerShell automation</span></h3>
+                <p lang="fr">Un script crée les comptes à partir d'un fichier CSV des RH, un autre crée les dossiers partagés et leurs droits NTFS. Extrait simplifié de la création d'un compte :</p>
+<p lang="en">One script creates accounts from an HR CSV file, another creates the shared folders and their NTFS permissions. Simplified extract, creating one account:</p>
+<pre class="code"><code>$u = Import-Csv .\users.csv | Select-Object -First 1
+$login = "$($u.Prenom).$($u.Nom)".ToLower()
+$ou = "OU=$($u.Service),OU=Utilisateur,OU=Greenreso,DC=cesi,DC=local"
+$pwd = Read-Host "Mot de passe initial" -AsSecureString
+
+New-ADUser -Name $login -SamAccountName $login -Path $ou `
+    -AccountPassword $pwd -Enabled $true -ChangePasswordAtLogon $true
+Add-ADGroupMember -Identity "GG_$($u.Service)" -Members $login</code></pre>
+            </section>
+            <section>
+                <h2><span class="num">V.</span><span lang="fr">Bilan</span><span lang="en">Outcome</span></h2>
+                <p lang="fr">Le projet <strong>GreenReso</strong> propose un système d'information mieux segmenté, plus sûr et plus simple à administrer. Prochaine étape : tester les GPO, les accès et les scripts depuis le poste client.</p>
+<p lang="en">The <strong>GreenReso</strong> project offers an information system that is better segmented, safer and easier to manage. Next step: testing the GPOs, access rights and scripts from the client workstation.</p>
+            </section>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="wrap">
+            <span>© 2026 Marko De Cespedes — <span lang="fr">Étudiant ingénieur IT, CESI</span><span lang="en">IT engineering student, CESI</span></span>
+            <div class="footer-links">
+                <a href="https://github.com/ushmarko-ui" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/marko-de-cespedes-139695360/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://tryhackme.com/p/ushmarko" target="_blank" rel="noopener">TryHackMe</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
